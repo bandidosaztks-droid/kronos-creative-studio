@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## KRONOS architecture
+- Shared studio shell, session and language providers wrap the root Outlet; public tools allow labeled previews while account data lives below the authenticated layout, so exploration never exposes private data.
+- Authenticated server functions and database RLS jointly authorize every private mutation; role rows and wallets are never client-writable, so UI state cannot confer privileges.
+- Preview jobs use database RPC state transitions with idempotency and a rate bound; no real adapter dispatch or payment exists until separately implemented and tested.
+- Media uses private owner-prefix storage and signed URLs; stock inspiration and preview fixtures remain separate from uploaded private assets.

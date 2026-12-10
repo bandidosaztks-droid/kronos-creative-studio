@@ -10,33 +10,211 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as CreateImageRouteImport } from './routes/create-image'
+import { Route as CreateVideoRouteImport } from './routes/create-video'
+import { Route as EditImageRouteImport } from './routes/edit-image'
+import { Route as ImageToVideoRouteImport } from './routes/image-to-video'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as TermsRouteImport } from './routes/terms'
+import { Route as VideoEditorRouteImport } from './routes/video-editor'
+import { Route as AuthenticatedControlCenterRouteImport } from './routes/_authenticated/control-center'
+import { Route as AuthenticatedCreditsRouteImport } from './routes/_authenticated/credits'
+import { Route as AuthenticatedProjectsRouteImport } from './routes/_authenticated/projects'
+import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated/settings'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CreateImageRoute = CreateImageRouteImport.update({
+  id: '/create-image',
+  path: '/create-image',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CreateVideoRoute = CreateVideoRouteImport.update({
+  id: '/create-video',
+  path: '/create-video',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EditImageRoute = EditImageRouteImport.update({
+  id: '/edit-image',
+  path: '/edit-image',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ImageToVideoRoute = ImageToVideoRouteImport.update({
+  id: '/image-to-video',
+  path: '/image-to-video',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VideoEditorRoute = VideoEditorRouteImport.update({
+  id: '/video-editor',
+  path: '/video-editor',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedControlCenterRoute =
+  AuthenticatedControlCenterRouteImport.update({
+    id: '/control-center',
+    path: '/control-center',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedCreditsRoute = AuthenticatedCreditsRouteImport.update({
+  id: '/credits',
+  path: '/credits',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedProjectsRoute = AuthenticatedProjectsRouteImport.update({
+  id: '/projects',
+  path: '/projects',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedSettingsRoute = AuthenticatedSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/create-image': typeof CreateImageRoute
+  '/create-video': typeof CreateVideoRoute
+  '/edit-image': typeof EditImageRoute
+  '/image-to-video': typeof ImageToVideoRoute
+  '/privacy': typeof PrivacyRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/terms': typeof TermsRoute
+  '/video-editor': typeof VideoEditorRoute
+  '/control-center': typeof AuthenticatedControlCenterRoute
+  '/credits': typeof AuthenticatedCreditsRoute
+  '/projects': typeof AuthenticatedProjectsRoute
+  '/settings': typeof AuthenticatedSettingsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/create-image': typeof CreateImageRoute
+  '/create-video': typeof CreateVideoRoute
+  '/edit-image': typeof EditImageRoute
+  '/image-to-video': typeof ImageToVideoRoute
+  '/privacy': typeof PrivacyRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/terms': typeof TermsRoute
+  '/video-editor': typeof VideoEditorRoute
+  '/control-center': typeof AuthenticatedControlCenterRoute
+  '/credits': typeof AuthenticatedCreditsRoute
+  '/projects': typeof AuthenticatedProjectsRoute
+  '/settings': typeof AuthenticatedSettingsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/auth': typeof AuthRoute
+  '/create-image': typeof CreateImageRoute
+  '/create-video': typeof CreateVideoRoute
+  '/edit-image': typeof EditImageRoute
+  '/image-to-video': typeof ImageToVideoRoute
+  '/privacy': typeof PrivacyRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/terms': typeof TermsRoute
+  '/video-editor': typeof VideoEditorRoute
+  '/_authenticated/control-center': typeof AuthenticatedControlCenterRoute
+  '/_authenticated/credits': typeof AuthenticatedCreditsRoute
+  '/_authenticated/projects': typeof AuthenticatedProjectsRoute
+  '/_authenticated/settings': typeof AuthenticatedSettingsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/create-image'
+    | '/create-video'
+    | '/edit-image'
+    | '/image-to-video'
+    | '/privacy'
+    | '/reset-password'
+    | '/terms'
+    | '/video-editor'
+    | '/control-center'
+    | '/credits'
+    | '/projects'
+    | '/settings'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/auth'
+    | '/create-image'
+    | '/create-video'
+    | '/edit-image'
+    | '/image-to-video'
+    | '/privacy'
+    | '/reset-password'
+    | '/terms'
+    | '/video-editor'
+    | '/control-center'
+    | '/credits'
+    | '/projects'
+    | '/settings'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/auth'
+    | '/create-image'
+    | '/create-video'
+    | '/edit-image'
+    | '/image-to-video'
+    | '/privacy'
+    | '/reset-password'
+    | '/terms'
+    | '/video-editor'
+    | '/_authenticated/control-center'
+    | '/_authenticated/credits'
+    | '/_authenticated/projects'
+    | '/_authenticated/settings'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AuthRoute: typeof AuthRoute
+  CreateImageRoute: typeof CreateImageRoute
+  CreateVideoRoute: typeof CreateVideoRoute
+  EditImageRoute: typeof EditImageRoute
+  ImageToVideoRoute: typeof ImageToVideoRoute
+  PrivacyRoute: typeof PrivacyRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
+  TermsRoute: typeof TermsRoute
+  VideoEditorRoute: typeof VideoEditorRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +226,136 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/create-image': {
+      id: '/create-image'
+      path: '/create-image'
+      fullPath: '/create-image'
+      preLoaderRoute: typeof CreateImageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/create-video': {
+      id: '/create-video'
+      path: '/create-video'
+      fullPath: '/create-video'
+      preLoaderRoute: typeof CreateVideoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/edit-image': {
+      id: '/edit-image'
+      path: '/edit-image'
+      fullPath: '/edit-image'
+      preLoaderRoute: typeof EditImageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/image-to-video': {
+      id: '/image-to-video'
+      path: '/image-to-video'
+      fullPath: '/image-to-video'
+      preLoaderRoute: typeof ImageToVideoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/video-editor': {
+      id: '/video-editor'
+      path: '/video-editor'
+      fullPath: '/video-editor'
+      preLoaderRoute: typeof VideoEditorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/control-center': {
+      id: '/_authenticated/control-center'
+      path: '/control-center'
+      fullPath: '/control-center'
+      preLoaderRoute: typeof AuthenticatedControlCenterRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/credits': {
+      id: '/_authenticated/credits'
+      path: '/credits'
+      fullPath: '/credits'
+      preLoaderRoute: typeof AuthenticatedCreditsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/projects': {
+      id: '/_authenticated/projects'
+      path: '/projects'
+      fullPath: '/projects'
+      preLoaderRoute: typeof AuthenticatedProjectsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/settings': {
+      id: '/_authenticated/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof AuthenticatedSettingsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedControlCenterRoute: typeof AuthenticatedControlCenterRoute
+  AuthenticatedCreditsRoute: typeof AuthenticatedCreditsRoute
+  AuthenticatedProjectsRoute: typeof AuthenticatedProjectsRoute
+  AuthenticatedSettingsRoute: typeof AuthenticatedSettingsRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedControlCenterRoute: AuthenticatedControlCenterRoute,
+  AuthenticatedCreditsRoute: AuthenticatedCreditsRoute,
+  AuthenticatedProjectsRoute: AuthenticatedProjectsRoute,
+  AuthenticatedSettingsRoute: AuthenticatedSettingsRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AuthRoute: AuthRoute,
+  CreateImageRoute: CreateImageRoute,
+  CreateVideoRoute: CreateVideoRoute,
+  EditImageRoute: EditImageRoute,
+  ImageToVideoRoute: ImageToVideoRoute,
+  PrivacyRoute: PrivacyRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
+  TermsRoute: TermsRoute,
+  VideoEditorRoute: VideoEditorRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

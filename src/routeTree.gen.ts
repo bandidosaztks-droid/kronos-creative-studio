@@ -10,211 +10,154 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
-import { Route as AuthRouteImport } from './routes/auth'
-import { Route as CreateImageRouteImport } from './routes/create-image'
-import { Route as CreateVideoRouteImport } from './routes/create-video'
-import { Route as EditImageRouteImport } from './routes/edit-image'
-import { Route as ImageToVideoRouteImport } from './routes/image-to-video'
-import { Route as PrivacyRouteImport } from './routes/privacy'
-import { Route as ResetPasswordRouteImport } from './routes/reset-password'
-import { Route as TermsRouteImport } from './routes/terms'
-import { Route as VideoEditorRouteImport } from './routes/video-editor'
-import { Route as AuthenticatedControlCenterRouteImport } from './routes/_authenticated/control-center'
-import { Route as AuthenticatedCreditsRouteImport } from './routes/_authenticated/credits'
-import { Route as AuthenticatedProjectsRouteImport } from './routes/_authenticated/projects'
-import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated/settings'
+import { Route as AiAgentsRouteImport } from './routes/ai-agents'
+import { Route as HistoryRouteImport } from './routes/history'
+import { Route as ImageStudioRouteImport } from './routes/image-studio'
+import { Route as ModelManagerRouteImport } from './routes/model-manager'
+import { Route as MusicStudioRouteImport } from './routes/music-studio'
+import { Route as MyLibraryRouteImport } from './routes/my-library'
+import { Route as SceneGeneratorRouteImport } from './routes/scene-generator'
+import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as VideoStudioRouteImport } from './routes/video-studio'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
-  id: '/_authenticated',
+const AiAgentsRoute = AiAgentsRouteImport.update({
+  id: '/ai-agents',
+  path: '/ai-agents',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthRoute = AuthRouteImport.update({
-  id: '/auth',
-  path: '/auth',
+const HistoryRoute = HistoryRouteImport.update({
+  id: '/history',
+  path: '/history',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CreateImageRoute = CreateImageRouteImport.update({
-  id: '/create-image',
-  path: '/create-image',
+const ImageStudioRoute = ImageStudioRouteImport.update({
+  id: '/image-studio',
+  path: '/image-studio',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CreateVideoRoute = CreateVideoRouteImport.update({
-  id: '/create-video',
-  path: '/create-video',
+const ModelManagerRoute = ModelManagerRouteImport.update({
+  id: '/model-manager',
+  path: '/model-manager',
   getParentRoute: () => rootRouteImport,
 } as any)
-const EditImageRoute = EditImageRouteImport.update({
-  id: '/edit-image',
-  path: '/edit-image',
+const MusicStudioRoute = MusicStudioRouteImport.update({
+  id: '/music-studio',
+  path: '/music-studio',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ImageToVideoRoute = ImageToVideoRouteImport.update({
-  id: '/image-to-video',
-  path: '/image-to-video',
+const MyLibraryRoute = MyLibraryRouteImport.update({
+  id: '/my-library',
+  path: '/my-library',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PrivacyRoute = PrivacyRouteImport.update({
-  id: '/privacy',
-  path: '/privacy',
+const SceneGeneratorRoute = SceneGeneratorRouteImport.update({
+  id: '/scene-generator',
+  path: '/scene-generator',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ResetPasswordRoute = ResetPasswordRouteImport.update({
-  id: '/reset-password',
-  path: '/reset-password',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TermsRoute = TermsRouteImport.update({
-  id: '/terms',
-  path: '/terms',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const VideoEditorRoute = VideoEditorRouteImport.update({
-  id: '/video-editor',
-  path: '/video-editor',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthenticatedControlCenterRoute =
-  AuthenticatedControlCenterRouteImport.update({
-    id: '/control-center',
-    path: '/control-center',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedCreditsRoute = AuthenticatedCreditsRouteImport.update({
-  id: '/credits',
-  path: '/credits',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
-const AuthenticatedProjectsRoute = AuthenticatedProjectsRouteImport.update({
-  id: '/projects',
-  path: '/projects',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
-const AuthenticatedSettingsRoute = AuthenticatedSettingsRouteImport.update({
+const SettingsRoute = SettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
-  getParentRoute: () => AuthenticatedRouteRoute,
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VideoStudioRoute = VideoStudioRouteImport.update({
+  id: '/video-studio',
+  path: '/video-studio',
+  getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/auth': typeof AuthRoute
-  '/create-image': typeof CreateImageRoute
-  '/create-video': typeof CreateVideoRoute
-  '/edit-image': typeof EditImageRoute
-  '/image-to-video': typeof ImageToVideoRoute
-  '/privacy': typeof PrivacyRoute
-  '/reset-password': typeof ResetPasswordRoute
-  '/terms': typeof TermsRoute
-  '/video-editor': typeof VideoEditorRoute
-  '/control-center': typeof AuthenticatedControlCenterRoute
-  '/credits': typeof AuthenticatedCreditsRoute
-  '/projects': typeof AuthenticatedProjectsRoute
-  '/settings': typeof AuthenticatedSettingsRoute
+  '/ai-agents': typeof AiAgentsRoute
+  '/history': typeof HistoryRoute
+  '/image-studio': typeof ImageStudioRoute
+  '/model-manager': typeof ModelManagerRoute
+  '/music-studio': typeof MusicStudioRoute
+  '/my-library': typeof MyLibraryRoute
+  '/scene-generator': typeof SceneGeneratorRoute
+  '/settings': typeof SettingsRoute
+  '/video-studio': typeof VideoStudioRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/auth': typeof AuthRoute
-  '/create-image': typeof CreateImageRoute
-  '/create-video': typeof CreateVideoRoute
-  '/edit-image': typeof EditImageRoute
-  '/image-to-video': typeof ImageToVideoRoute
-  '/privacy': typeof PrivacyRoute
-  '/reset-password': typeof ResetPasswordRoute
-  '/terms': typeof TermsRoute
-  '/video-editor': typeof VideoEditorRoute
-  '/control-center': typeof AuthenticatedControlCenterRoute
-  '/credits': typeof AuthenticatedCreditsRoute
-  '/projects': typeof AuthenticatedProjectsRoute
-  '/settings': typeof AuthenticatedSettingsRoute
+  '/ai-agents': typeof AiAgentsRoute
+  '/history': typeof HistoryRoute
+  '/image-studio': typeof ImageStudioRoute
+  '/model-manager': typeof ModelManagerRoute
+  '/music-studio': typeof MusicStudioRoute
+  '/my-library': typeof MyLibraryRoute
+  '/scene-generator': typeof SceneGeneratorRoute
+  '/settings': typeof SettingsRoute
+  '/video-studio': typeof VideoStudioRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
-  '/auth': typeof AuthRoute
-  '/create-image': typeof CreateImageRoute
-  '/create-video': typeof CreateVideoRoute
-  '/edit-image': typeof EditImageRoute
-  '/image-to-video': typeof ImageToVideoRoute
-  '/privacy': typeof PrivacyRoute
-  '/reset-password': typeof ResetPasswordRoute
-  '/terms': typeof TermsRoute
-  '/video-editor': typeof VideoEditorRoute
-  '/_authenticated/control-center': typeof AuthenticatedControlCenterRoute
-  '/_authenticated/credits': typeof AuthenticatedCreditsRoute
-  '/_authenticated/projects': typeof AuthenticatedProjectsRoute
-  '/_authenticated/settings': typeof AuthenticatedSettingsRoute
+  '/ai-agents': typeof AiAgentsRoute
+  '/history': typeof HistoryRoute
+  '/image-studio': typeof ImageStudioRoute
+  '/model-manager': typeof ModelManagerRoute
+  '/music-studio': typeof MusicStudioRoute
+  '/my-library': typeof MyLibraryRoute
+  '/scene-generator': typeof SceneGeneratorRoute
+  '/settings': typeof SettingsRoute
+  '/video-studio': typeof VideoStudioRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/auth'
-    | '/create-image'
-    | '/create-video'
-    | '/edit-image'
-    | '/image-to-video'
-    | '/privacy'
-    | '/reset-password'
-    | '/terms'
-    | '/video-editor'
-    | '/control-center'
-    | '/credits'
-    | '/projects'
+    | '/ai-agents'
+    | '/history'
+    | '/image-studio'
+    | '/model-manager'
+    | '/music-studio'
+    | '/my-library'
+    | '/scene-generator'
     | '/settings'
+    | '/video-studio'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/auth'
-    | '/create-image'
-    | '/create-video'
-    | '/edit-image'
-    | '/image-to-video'
-    | '/privacy'
-    | '/reset-password'
-    | '/terms'
-    | '/video-editor'
-    | '/control-center'
-    | '/credits'
-    | '/projects'
+    | '/ai-agents'
+    | '/history'
+    | '/image-studio'
+    | '/model-manager'
+    | '/music-studio'
+    | '/my-library'
+    | '/scene-generator'
     | '/settings'
+    | '/video-studio'
   id:
     | '__root__'
     | '/'
-    | '/_authenticated'
-    | '/auth'
-    | '/create-image'
-    | '/create-video'
-    | '/edit-image'
-    | '/image-to-video'
-    | '/privacy'
-    | '/reset-password'
-    | '/terms'
-    | '/video-editor'
-    | '/_authenticated/control-center'
-    | '/_authenticated/credits'
-    | '/_authenticated/projects'
-    | '/_authenticated/settings'
+    | '/ai-agents'
+    | '/history'
+    | '/image-studio'
+    | '/model-manager'
+    | '/music-studio'
+    | '/my-library'
+    | '/scene-generator'
+    | '/settings'
+    | '/video-studio'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
-  AuthRoute: typeof AuthRoute
-  CreateImageRoute: typeof CreateImageRoute
-  CreateVideoRoute: typeof CreateVideoRoute
-  EditImageRoute: typeof EditImageRoute
-  ImageToVideoRoute: typeof ImageToVideoRoute
-  PrivacyRoute: typeof PrivacyRoute
-  ResetPasswordRoute: typeof ResetPasswordRoute
-  TermsRoute: typeof TermsRoute
-  VideoEditorRoute: typeof VideoEditorRoute
+  AiAgentsRoute: typeof AiAgentsRoute
+  HistoryRoute: typeof HistoryRoute
+  ImageStudioRoute: typeof ImageStudioRoute
+  ModelManagerRoute: typeof ModelManagerRoute
+  MusicStudioRoute: typeof MusicStudioRoute
+  MyLibraryRoute: typeof MyLibraryRoute
+  SceneGeneratorRoute: typeof SceneGeneratorRoute
+  SettingsRoute: typeof SettingsRoute
+  VideoStudioRoute: typeof VideoStudioRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -226,136 +169,83 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_authenticated': {
-      id: '/_authenticated'
-      path: ''
-      fullPath: '/'
-      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+    '/ai-agents': {
+      id: '/ai-agents'
+      path: '/ai-agents'
+      fullPath: '/ai-agents'
+      preLoaderRoute: typeof AiAgentsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/auth': {
-      id: '/auth'
-      path: '/auth'
-      fullPath: '/auth'
-      preLoaderRoute: typeof AuthRouteImport
+    '/history': {
+      id: '/history'
+      path: '/history'
+      fullPath: '/history'
+      preLoaderRoute: typeof HistoryRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/create-image': {
-      id: '/create-image'
-      path: '/create-image'
-      fullPath: '/create-image'
-      preLoaderRoute: typeof CreateImageRouteImport
+    '/image-studio': {
+      id: '/image-studio'
+      path: '/image-studio'
+      fullPath: '/image-studio'
+      preLoaderRoute: typeof ImageStudioRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/create-video': {
-      id: '/create-video'
-      path: '/create-video'
-      fullPath: '/create-video'
-      preLoaderRoute: typeof CreateVideoRouteImport
+    '/model-manager': {
+      id: '/model-manager'
+      path: '/model-manager'
+      fullPath: '/model-manager'
+      preLoaderRoute: typeof ModelManagerRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/edit-image': {
-      id: '/edit-image'
-      path: '/edit-image'
-      fullPath: '/edit-image'
-      preLoaderRoute: typeof EditImageRouteImport
+    '/music-studio': {
+      id: '/music-studio'
+      path: '/music-studio'
+      fullPath: '/music-studio'
+      preLoaderRoute: typeof MusicStudioRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/image-to-video': {
-      id: '/image-to-video'
-      path: '/image-to-video'
-      fullPath: '/image-to-video'
-      preLoaderRoute: typeof ImageToVideoRouteImport
+    '/my-library': {
+      id: '/my-library'
+      path: '/my-library'
+      fullPath: '/my-library'
+      preLoaderRoute: typeof MyLibraryRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/privacy': {
-      id: '/privacy'
-      path: '/privacy'
-      fullPath: '/privacy'
-      preLoaderRoute: typeof PrivacyRouteImport
+    '/scene-generator': {
+      id: '/scene-generator'
+      path: '/scene-generator'
+      fullPath: '/scene-generator'
+      preLoaderRoute: typeof SceneGeneratorRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/reset-password': {
-      id: '/reset-password'
-      path: '/reset-password'
-      fullPath: '/reset-password'
-      preLoaderRoute: typeof ResetPasswordRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/terms': {
-      id: '/terms'
-      path: '/terms'
-      fullPath: '/terms'
-      preLoaderRoute: typeof TermsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/video-editor': {
-      id: '/video-editor'
-      path: '/video-editor'
-      fullPath: '/video-editor'
-      preLoaderRoute: typeof VideoEditorRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_authenticated/control-center': {
-      id: '/_authenticated/control-center'
-      path: '/control-center'
-      fullPath: '/control-center'
-      preLoaderRoute: typeof AuthenticatedControlCenterRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/credits': {
-      id: '/_authenticated/credits'
-      path: '/credits'
-      fullPath: '/credits'
-      preLoaderRoute: typeof AuthenticatedCreditsRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/projects': {
-      id: '/_authenticated/projects'
-      path: '/projects'
-      fullPath: '/projects'
-      preLoaderRoute: typeof AuthenticatedProjectsRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/settings': {
-      id: '/_authenticated/settings'
+    '/settings': {
+      id: '/settings'
       path: '/settings'
       fullPath: '/settings'
-      preLoaderRoute: typeof AuthenticatedSettingsRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/video-studio': {
+      id: '/video-studio'
+      path: '/video-studio'
+      fullPath: '/video-studio'
+      preLoaderRoute: typeof VideoStudioRouteImport
+      parentRoute: typeof rootRouteImport
     }
   }
 }
 
-interface AuthenticatedRouteRouteChildren {
-  AuthenticatedControlCenterRoute: typeof AuthenticatedControlCenterRoute
-  AuthenticatedCreditsRoute: typeof AuthenticatedCreditsRoute
-  AuthenticatedProjectsRoute: typeof AuthenticatedProjectsRoute
-  AuthenticatedSettingsRoute: typeof AuthenticatedSettingsRoute
-}
-
-const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
-  AuthenticatedControlCenterRoute: AuthenticatedControlCenterRoute,
-  AuthenticatedCreditsRoute: AuthenticatedCreditsRoute,
-  AuthenticatedProjectsRoute: AuthenticatedProjectsRoute,
-  AuthenticatedSettingsRoute: AuthenticatedSettingsRoute,
-}
-
-const AuthenticatedRouteRouteWithChildren =
-  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
-
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
-  AuthRoute: AuthRoute,
-  CreateImageRoute: CreateImageRoute,
-  CreateVideoRoute: CreateVideoRoute,
-  EditImageRoute: EditImageRoute,
-  ImageToVideoRoute: ImageToVideoRoute,
-  PrivacyRoute: PrivacyRoute,
-  ResetPasswordRoute: ResetPasswordRoute,
-  TermsRoute: TermsRoute,
-  VideoEditorRoute: VideoEditorRoute,
+  AiAgentsRoute: AiAgentsRoute,
+  HistoryRoute: HistoryRoute,
+  ImageStudioRoute: ImageStudioRoute,
+  ModelManagerRoute: ModelManagerRoute,
+  MusicStudioRoute: MusicStudioRoute,
+  MyLibraryRoute: MyLibraryRoute,
+  SceneGeneratorRoute: SceneGeneratorRoute,
+  SettingsRoute: SettingsRoute,
+  VideoStudioRoute: VideoStudioRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

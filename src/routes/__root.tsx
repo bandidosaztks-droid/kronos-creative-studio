@@ -10,10 +10,7 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
-import { LanguageProvider } from "@/lib/kronos/i18n";
-import { SessionProvider } from "@/lib/kronos/session";
 import { StudioShell } from "@/components/kronos/shell";
-import { Toaster } from "sonner";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -86,11 +83,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "KRONOS AI" },
-      { name: "description", content: "Your private AI creative studio for images and video." },
-      { name: "author", content: "KRONOS AI" },
-      { property: "og:title", content: "KRONOS AI" },
-      { property: "og:description", content: "Your private AI creative studio for images and video." },
+      { title: "KRONOS CREATIVE AI" },
+      { name: "description", content: "YOUR PERSONAL AI CREATIVE STUDIO" },
+      { name: "author", content: "KRONOS CREATIVE AI" },
+      { property: "og:title", content: "KRONOS CREATIVE AI" },
+      { property: "og:description", content: "YOUR PERSONAL AI CREATIVE STUDIO" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       
@@ -129,8 +126,7 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <LanguageProvider><SessionProvider><StudioShell><Outlet /></StudioShell><Toaster theme="dark" /></SessionProvider></LanguageProvider> breaks all child routes. */}
-      <LanguageProvider><SessionProvider><StudioShell><Outlet /></StudioShell><Toaster theme="dark" /></SessionProvider></LanguageProvider>
+      <StudioShell><Outlet /></StudioShell>
     </QueryClientProvider>
   );
 }

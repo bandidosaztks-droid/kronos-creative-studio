@@ -30,7 +30,6 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## KRONOS architecture
-- Shared studio shell, session and language providers wrap the root Outlet; public tools allow labeled previews while account data lives below the authenticated layout, so exploration never exposes private data.
-- Authenticated server functions and database RLS jointly authorize every private mutation; role rows and wallets are never client-writable, so UI state cannot confer privileges.
-- Preview jobs use database RPC state transitions with idempotency and a rate bound; no real adapter dispatch or payment exists until separately implemented and tested.
-- Media uses private owner-prefix storage and signed URLs; stock inspiration and preview fixtures remain separate from uploaded private assets.
+- The root wraps the Outlet in a presentation-only studio shell, without session or language providers, to keep the initial structure free of account flows.
+- The ten public section routes share ComingSoon and a typed navigation registry, so desktop and mobile navigation remain consistent.
+- Existing backend files remain dormant and are not called by the initial visual structure; no backend functionality is part of this stage.
